@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Gel">
+<rect width="200" height="200" rx="24" fill="#f6eef3"/><circle cx="100" cy="185" r="0"/><ellipse cx="100" cy="176" rx="52" ry="7" fill="#e6d6e0"/>
+<path d="M66 28 H134 L124 150 H76 Z" fill="#8cc9c0"/>
+<rect x="62" y="22" width="76" height="10" rx="3" fill="#8cc9c0" opacity=".8"/>
+<rect x="82" y="150" width="36" height="26" rx="6" fill="#6f5d72"/>
+<rect x="76" y="66" width="48" height="40" rx="8" fill="#ffffff" opacity=".9"/>
+<text x="100" y="91" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#5b4a5e">GEL</text>
+</svg>

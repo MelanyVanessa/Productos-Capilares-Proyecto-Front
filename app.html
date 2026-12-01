@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos Capilares - Tienda</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div id="aviso" class="aviso" hidden></div>
+
+  <header class="barra">
+    <h1 class="marca">Productos Capilares</h1>
+    <button id="cerrar-sesion" type="button" class="boton boton-claro">Cerrar sesión</button>
+  </header>
+
+  <main class="contenido">
+    <!-- Formulario para crear (POST) o editar (PUT) -->
+    <section class="tarjeta">
+      <h2 id="titulo-form">Agregar producto</h2>
+      <form id="form-producto" novalidate>
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" placeholder="Ej: Shampoo de romero">
+        <small class="error" data-error="nombre"></small>
+
+        <div class="fila">
+          <div>
+            <label for="tipo">Tipo</label>
+            <input id="tipo" name="tipo" type="text" list="tipos" placeholder="Ej: Shampoo">
+            <small class="error" data-error="tipo"></small>
+          </div>
+          <div>
+            <label for="marca">Marca</label>
+            <input id="marca" name="marca" type="text" placeholder="Ej: Origen Botanico">
+            <small class="error" data-error="marca"></small>
+          </div>
+        </div>
+
+        <div class="fila">
+          <div>
+            <label for="precio">Precio</label>
+            <input id="precio" name="precio" type="number" placeholder="Ej: 39000">
+            <small class="error" data-error="precio"></small>
+          </div>
+          <div>
+            <label for="stock">Stock</label>
+            <input id="stock" name="stock" type="number" placeholder="0">
+            <small class="error" data-error="stock"></small>
+          </div>
+        </div>
+
+        <label for="categoria_id">Categoría</label>
+        <select id="categoria_id" name="categoria_id">
+          <option value="">Sin categoría</option>
+          <option value="1">Limpieza</option>
+          <option value="2">Acondicionado</option>
+          <option value="3">Mascarillas</option>
+          <option value="4">Tratamientos</option>
+          <option value="5">Peinado</option>
+        </select>
+        <small class="error" data-error="categoria_id"></small>
+
+        <label for="imagen">Foto (enlace)</label>
+        <div class="campo-foto">
+          <img id="vista-foto" class="foto foto-mediana" src="img/sin-foto.svg" alt="Vista previa de la foto">
+          <input id="imagen" name="imagen" type="text" placeholder="Ej: https://... o img/shampoo.svg">
+        </div>
+        <small class="error" data-error="imagen"></small>
+
+        <small class="error error-general" data-error="general"></small>
+        <div class="botones">
+          <button id="boton-guardar" type="submit" class="boton">Agregar</button>
+          <button id="boton-cancelar" type="button" class="boton boton-claro" hidden>Cancelar</button>
+        </div>
+      </form>
+
+      <datalist id="tipos">
+        <option value="Shampoo"><option value="Acondicionador"><option value="Mascarilla">
+        <option value="Serum"><option value="Aceite"><option value="Tonico"><option value="Locion">
+        <option value="Ampolla"><option value="Termoprotector"><option value="Crema para peinar">
+        <option value="Gel"><option value="Spray">
+      </datalist>
+    </section>
+
+    <!-- Lista de productos (GET) -->
+    <section class="tarjeta">
+      <div class="encabezado-lista">
+        <h2>Productos <span id="total" class="contador"></span></h2>
+        <button id="recargar" type="button" class="boton boton-claro">Actualizar lista</button>
+      </div>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Foto</th>
+              <th>Nombre</th>
+              <th>Tipo</th>
+              <th>Marca</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Stock</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="lista-productos"></tbody>
+        </table>
+      </div>
+      <p id="sin-productos" class="vacio" hidden>No hay productos todavía.</p>
+    </section>
+  </main>
+
+  <!-- Detalle de un producto (GET por id) -->
+  <dialog id="detalle">
+    <img id="detalle-foto" class="foto foto-grande" src="img/sin-foto.svg" alt="">
+    <h2 id="detalle-nombre"></h2>
+    <dl>
+      <dt>Tipo</dt><dd id="detalle-tipo"></dd>
+      <dt>Marca</dt><dd id="detalle-marca"></dd>
+      <dt>Categoría</dt><dd id="detalle-categoria"></dd>
+      <dt>Precio</dt><dd id="detalle-precio"></dd>
+      <dt>Stock</dt><dd id="detalle-stock"></dd>
+      <dt>Código</dt><dd id="detalle-id"></dd>
+    </dl>
+    <form method="dialog"><button class="boton">Cerrar</button></form>
+  </dialog>
+
+  <script type="module" src="js/pages/app.page.js"></script>
+</body>
+</html>
