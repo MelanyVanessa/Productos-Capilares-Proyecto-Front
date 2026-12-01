@@ -16,3 +16,8 @@ export function borrarToken() {
 export function haySesion() {
   return obtenerToken() !== null;
 }
+
+// Cada rol tiene su pagina: el administrador maneja el inventario y el cliente compra
+export function paginaDelRol(rol) {
+  return rol === "admin" ? "app.html" : "tienda.html";
+}

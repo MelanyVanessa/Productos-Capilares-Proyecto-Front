@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos Capilares - Tienda</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div id="aviso" class="aviso" hidden></div>
+
+  <header class="barra">
+    <h1 class="marca">Productos Capilares</h1>
+    <div class="barra-derecha">
+      <span id="usuario-actual" class="usuario-actual"></span>
+      <a id="enlace-admin" href="app.html" class="boton boton-claro" hidden>Inventario</a>
+      <button id="ver-compras" type="button" class="boton boton-claro">Mis compras</button>
+      <button id="cerrar-sesion" type="button" class="boton boton-claro">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="tienda">
+    <div class="encabezado-lista">
+      <h2>Productos <span id="total" class="contador"></span></h2>
+      <input id="buscar" class="buscar" type="search" placeholder="Buscar por nombre, marca o tipo">
+    </div>
+    <div id="catalogo" class="catalogo"></div>
+    <p id="sin-productos" class="vacio" hidden>No hay productos.</p>
+  </main>
+
+  <!-- Mis compras (GET /compras) -->
+  <dialog id="compras" class="ventana-compras">
+    <h2>Mis compras</h2>
+    <div class="tabla-contenedor">
+      <table>
+        <thead>
+          <tr><th>Fecha</th><th>Producto</th><th>Cantidad</th><th>Total</th></tr>
+        </thead>
+        <tbody id="lista-compras"></tbody>
+      </table>
+    </div>
+    <p id="sin-compras" class="vacio" hidden>Todavía no has comprado nada.</p>
+    <form method="dialog"><button class="boton">Cerrar</button></form>
+  </dialog>
+
+  <script type="module" src="js/pages/tienda.page.js"></script>
+</body>
+</html>

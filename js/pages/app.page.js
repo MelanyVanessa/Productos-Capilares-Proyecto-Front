@@ -3,12 +3,25 @@ import {
   listarProductos, obtenerProducto, crearProducto,
   reemplazarProducto, actualizarProducto, borrarProducto,
 } from "../services/productos.service.js";
-import { haySesion, borrarToken } from "../sesion.js";
+import { haySesion, borrarToken, paginaDelRol } from "../sesion.js";
+import { obtenerPerfil } from "../services/auth.service.js";
 import { mostrarErrores, limpiarErrores, avisar } from "./formularios.js";
 
 // Sin token no se puede estar en esta pagina
 if (!haySesion()) {
   location.href = "index.html";
+}
+
+// Esta pagina es solo para el administrador: el rol se pregunta a la API (se lee de la base de datos)
+async function revisarRol() {
+  try {
+    const { ok, status, datos } = await obtenerPerfil();
+    if (status === 401) return sesionVencida();
+    if (ok && datos.rol !== "admin") return (location.href = paginaDelRol(datos.rol));
+    if (ok) document.querySelector("#usuario-actual").textContent = `${datos.email} · Administrador`;
+  } catch {
+    sinConexion();
+  }
 }
 
 const CATEGORIAS = { 1: "Limpieza", 2: "Acondicionado", 3: "Mascarillas", 4: "Tratamientos", 5: "Peinado" };
@@ -180,6 +193,8 @@ form.addEventListener("submit", async (evento) => {
       mostrarErrores(form, respuesta.errores); // cada error debajo de su campo
     } else if (status === 401) {
       sesionVencida();
+    } else if (status === 403) {
+      avisar("Solo el administrador puede hacer esto", "error");
     } else if (status === 404) {
       avisar("Ese producto ya no existe", "error");
       modoCrear();
@@ -269,6 +284,8 @@ async function cambiarStock(id) {
       input.classList.add("invalido");
     } else if (status === 401) {
       sesionVencida();
+    } else if (status === 403) {
+      avisar("Solo el administrador puede hacer esto", "error");
     } else if (status === 404) {
       avisar("Ese producto ya no existe", "error");
       cargarProductos();
@@ -288,6 +305,8 @@ async function eliminarProducto(id) {
       cargarProductos();
     } else if (status === 401) {
       sesionVencida();
+    } else if (status === 403) {
+      avisar("Solo el administrador puede hacer esto", "error");
     } else if (status === 404) {
       avisar("Ese producto ya no existe", "error");
       cargarProductos();
@@ -299,4 +318,5 @@ async function eliminarProducto(id) {
 
 document.querySelector("#recargar").addEventListener("click", cargarProductos);
 
+revisarRol();
 cargarProductos();

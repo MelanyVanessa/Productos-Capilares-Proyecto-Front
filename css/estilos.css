@@ -219,6 +219,53 @@ tbody tr:hover { background: #fdf9fb; }
 .campo-foto { display: flex; gap: 0.6rem; align-items: center; }
 td:first-child { width: 56px; }
 
+/* ---------- Barra con usuario ---------- */
+.barra-derecha { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.barra-derecha a.boton { text-decoration: none; }
+.usuario-actual { color: var(--suave); font-size: 0.85rem; }
+.etiqueta {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.75rem;
+  background: var(--principal-claro);
+  color: var(--principal-oscuro);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  vertical-align: middle;
+}
+
+/* ---------- tienda.html: catalogo para el cliente ---------- */
+.tienda { padding: 1.5rem 2rem; }
+.buscar { max-width: 320px; }
+.catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1.2rem;
+  margin-top: 0.5rem;
+}
+.tarjeta-producto {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.foto-tarjeta { width: 100%; height: 180px; object-fit: contain; background: #fff; }
+.info-producto h3 { margin: 0; font-size: 1rem; }
+.info-producto p { margin: 0; }
+.marca-producto { color: var(--principal); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+.tipo-producto { color: var(--suave); font-size: 0.85rem; }
+.precio { font-size: 1.15rem; font-weight: 700; margin-top: 0.3rem !important; }
+.stock-texto { color: var(--exito); font-size: 0.8rem; margin: 0; }
+.stock-texto.agotado { color: var(--error); font-weight: 600; }
+.form-compra { margin-top: auto; }
+.fila-compra { display: flex; gap: 0.5rem; }
+.fila-compra .cantidad { width: 70px; }
+.fila-compra .boton { flex: 1; padding: 0.55rem; }
+.boton:disabled { background: #cbbfc8; cursor: not-allowed; }
+.ventana-compras { width: min(640px, 92vw); }
+
 /* ---------- Detalle (ventana) ---------- */
 dialog {
   border: none;
@@ -235,5 +282,7 @@ dd { margin: 0; font-weight: 600; }
 /* ---------- Pantallas pequeñas ---------- */
 @media (max-width: 860px) {
   .contenido { grid-template-columns: 1fr; padding: 1rem; }
-  .barra { padding: 1rem; }
+  .barra { padding: 1rem; flex-wrap: wrap; gap: 0.6rem; }
+  .tienda { padding: 1rem; }
+  .encabezado-lista { flex-wrap: wrap; gap: 0.6rem; }
 }

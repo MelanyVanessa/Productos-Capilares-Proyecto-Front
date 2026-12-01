@@ -1,11 +1,13 @@
 // DOM y eventos de index.html: iniciar sesion y registrarse.
-import { registrar, iniciarSesion } from "../services/auth.service.js";
-import { guardarToken, haySesion } from "../sesion.js";
+import { registrar, iniciarSesion, obtenerPerfil } from "../services/auth.service.js";
+import { guardarToken, borrarToken, haySesion, paginaDelRol } from "../sesion.js";
 import { mostrarErrores, limpiarErrores, avisar } from "./formularios.js";
 
-// Si ya hay sesion, no tiene sentido mostrar el login
+// Si ya hay sesion, se manda a la pagina de su rol (el rol se pregunta a la API)
 if (haySesion()) {
-  location.href = "app.html";
+  obtenerPerfil()
+    .then(({ ok, datos }) => (ok ? (location.href = paginaDelRol(datos.rol)) : borrarToken()))
+    .catch(() => {});
 }
 
 const formLogin = document.querySelector("#form-login");
@@ -36,7 +38,7 @@ formLogin.addEventListener("submit", async (evento) => {
     const { status, datos } = await iniciarSesion(email, password);
     if (status === 200) {
       guardarToken(datos.token);
-      location.href = "app.html";
+      location.href = paginaDelRol(datos.rol); // admin -> app.html, cliente -> tienda.html
     } else if (status === 400) {
       mostrarErrores(formLogin, datos.errores);
     } else if (status === 401) {
